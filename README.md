@@ -30,7 +30,6 @@ src/
     achievements.astro
     experience.astro  横向数轴
     projects.astro
-    friends.astro
     contact.astro
     posts.astro       运行时拉取博客 Atom feed
     404.astro
@@ -59,7 +58,7 @@ public/
 
 ## 内容维护
 
-绝大多数改动只需要碰 `src/lib/content.js`：站名、简介、关键词胶囊、项目、成就、经历、友链、联系方式、页脚。
+绝大多数改动只需要碰 `src/lib/content.js`：站名、简介、关键词胶囊、项目、成就、经历、联系方式、页脚。
 
 改配色只碰 `src/styles/tokens.css`。全站只有 `--accent` 一个彩色。
 

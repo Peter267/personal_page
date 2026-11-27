@@ -254,7 +254,6 @@ async function testTextureCompat() {
       { p: '/achievements/', title: '奖项 · Peter267', h1: '成就' },
       { p: '/experience/', title: '经历 · Peter267', h1: '经历' },
       { p: '/projects/', title: '项目 · Peter267', h1: '项目' },
-      { p: '/friends/', title: '友情链接 · Peter267', h1: '友情链接' },
       { p: '/contact/', title: '联系我 · Peter267', h1: '找到我' },
       { p: '/posts/', title: '文章 · Peter267', h1: '最近文章' },
     ];
@@ -433,7 +432,6 @@ async function testTextureCompat() {
       ['/achievements/', '05-achievements.png'],
       ['/experience/', '06-experience.png'],
       ['/projects/', '07-projects.png'],
-      ['/friends/', '08-friends.png'],
       ['/contact/', '09-contact.png'],
       ['/posts/', '10-posts.png'],
     ]) {

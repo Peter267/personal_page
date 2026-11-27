@@ -3,7 +3,7 @@
    --------------------------------------------------------------------------
    严格对齐 apanzinc.top 的组件实现：
      Hero（左下大 logo + 右下简介 + chips）
-     卡片家族（project / friend / social / achievement）
+     卡片家族（project / social / achievement）
      主内容进入动画
    ========================================================================== */
 
@@ -281,174 +281,7 @@
 }
 
 /* ==========================================================================
-   4. 友链卡片
-   -------------------------------------------------------------------------- */
-
-.friend-section {
-  padding: var(--spacing-lg) 0;
-  margin: 0;
-}
-
-.friend-grid {
-  gap: var(--spacing-sm);
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  width: 100%;
-  display: grid;
-}
-
-.friend-link {
-  align-items: center;
-  gap: var(--spacing-sm);
-  padding: var(--spacing-sm) var(--spacing-md);
-  background: var(--bg-secondary);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  transition: border-color 0.2s var(--ease-out),
-    background 0.2s var(--ease-out), transform 0.2s var(--ease-out);
-  height: 100%;
-  display: flex;
-}
-
-.friend-link:hover {
-  border-color: var(--accent);
-  background: var(--bg-hover);
-}
-
-.friend-avatar {
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  flex-shrink: 0;
-  width: 36px;
-  height: 36px;
-}
-
-.friend-content {
-  flex-direction: column;
-  min-width: 0;
-  display: flex;
-}
-
-/* 名字前自动加 @（用 :before 而不是写死在数据里） */
-.friend-name {
-  color: var(--text-primary);
-  font-size: 14px;
-  font-weight: 500;
-  font-family: var(--font-mono);
-}
-
-.friend-name:before {
-  content: "@";
-  color: var(--accent);
-  margin-right: 8px;
-}
-
-.friend-desc {
-  color: var(--text-secondary);
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  margin-top: 2px;
-  font-size: 13px;
-  overflow: hidden;
-}
-
-/* ---------- 友链加载 / 错误态 ---------- */
-.friend-loading,
-.friend-error {
-  width: 100%;
-  padding: var(--spacing-md) var(--spacing-lg);
-  background: var(--bg-secondary);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  margin-top: var(--spacing-md);
-  box-sizing: border-box;
-  justify-content: space-between;
-  align-items: center;
-  display: flex;
-}
-
-.loading-left,
-.error-left {
-  align-items: center;
-  gap: 10px;
-  display: flex;
-}
-
-.loading-icon {
-  color: var(--text-tertiary);
-  flex-shrink: 0;
-  animation: 1s linear infinite friend-spin;
-  display: block;
-}
-
-.error-dot {
-  background: #e74c3c;
-  border-radius: 50%;
-  flex-shrink: 0;
-  width: 8px;
-  height: 8px;
-}
-
-@keyframes friend-spin {
-  0% {
-    transform: rotate(0);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.loading-text,
-.error-text {
-  color: var(--text-primary);
-  font-size: 14px;
-  line-height: 1;
-}
-
-.retry-btn {
-  font-size: 13px;
-  font-family: var(--font-mono);
-  color: var(--text-primary);
-  background: var(--bg-primary);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: all var(--transition-fast);
-  padding: 8px 20px;
-}
-
-.retry-btn:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-}
-
-@media (width <= 768px) {
-  .friend-error {
-    padding: var(--spacing-sm) var(--spacing-md);
-  }
-
-  .error-text {
-    font-size: 13px;
-  }
-
-  .retry-btn {
-    padding: 6px 16px;
-    font-size: 12px;
-  }
-}
-
-@media (width <= 480px) {
-  .friend-name {
-    word-break: break-word;
-    font-size: 13px;
-  }
-
-  .friend-desc {
-    font-size: 11px;
-  }
-}
-
-/* ==========================================================================
-   5. 社交链接卡片
+   4. 社交链接卡片
    ========================================================================== */
 
 .social-section {
@@ -518,7 +351,7 @@
 }
 
 /* ==========================================================================
-   6. 成就列表
+   5. 成就列表
    --------------------------------------------------------------------------
    技巧：容器背景设成 --border，子项间隔 1px + 子项背景 --bg-secondary，
    这样 1px 的间隙会"漏出"背景色，自动形成分隔线。
@@ -1008,7 +841,7 @@
 }
 
 /* ==========================================================================
-   7. 文章列表
+   6. 文章列表
    --------------------------------------------------------------------------
    结构：固定宽度日期列 + 标题/摘要。
    与成就列表共用「1px 间隙当分隔线」的做法，视觉上属于同一家族。
@@ -1134,7 +967,7 @@
 }
 
 /* ==========================================================================
-   8. 页面切换动画
+   7. 页面切换动画
    ========================================================================== */
 
 .page-enter-active,
@@ -1194,7 +1027,7 @@
 }
 
 /* ==========================================================================
-   9. 错误页
+   8. 错误页
    ========================================================================== */
 
 .app-error {
@@ -1248,7 +1081,7 @@
 }
 
 /* ==========================================================================
-   10. 响应式
+   9. 响应式
    ========================================================================== */
 
 @media (width <= 1024px) {
@@ -1324,7 +1157,6 @@
   }
 
   .projects-grid,
-  .friend-grid,
   .social-grid {
     gap: var(--spacing-md);
     grid-template-columns: 1fr;
@@ -1476,8 +1308,7 @@
     line-height: 1.7;
   }
 
-  .projects-grid,
-  .friend-grid {
+  .projects-grid {
     gap: var(--spacing-sm);
   }
 
@@ -1632,7 +1463,7 @@
 }
 
 /* ==========================================================================
-   11. 减少动效降级
+   10. 减少动效降级
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   .intro-bio {
